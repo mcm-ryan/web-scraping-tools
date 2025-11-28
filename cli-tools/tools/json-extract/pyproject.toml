@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "json-extract"
+version = "1.0.0"
+description = "Extract all values for a given key from JSON files with recursive nested object and JSON string support"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Buildertrend", email = "development@buildertrend.com"}
+]
+keywords = ["json", "extract", "parse", "data-extraction", "jq"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "black",
+    "flake8",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Repository = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Issues = "https://dev.azure.com/buildertrend/BuildertrendProjects/_workitems"
+
+[project.scripts]
+json-extract = "json_extract.core:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["json_extract*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+pythonpath = ["."]
+
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--disable-warnings",
+]
+
+markers = [
+    "core: Core functionality tests",
+    "cli: Command-line interface tests",
+]
+
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

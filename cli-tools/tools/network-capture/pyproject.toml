@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-capture"
+version = "1.0.0"
+description = "Capture and save network requests from a Playwright browser session with pattern filtering and security features"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Buildertrend", email = "development@buildertrend.com"}
+]
+keywords = ["playwright", "network", "capture", "debugging", "api", "testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-asyncio>=0.21.0",
+    "black",
+    "flake8",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Repository = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Issues = "https://dev.azure.com/buildertrend/BuildertrendProjects/_workitems"
+
+[project.scripts]
+network-capture = "network_capture.core:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["network_capture*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--disable-warnings",
+]
+
+markers = [
+    "core: Core functionality tests",
+    "cli: Command-line interface tests",
+    "integration: Integration tests with Playwright",
+    "slow: Slow-running tests",
+]
+
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

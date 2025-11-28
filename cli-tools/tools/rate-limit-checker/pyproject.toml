@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rate-limit-checker"
+version = "1.0.0"
+description = "Test websites for rate limiting behavior by analyzing response patterns"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Buildertrend", email = "development@buildertrend.com"}
+]
+keywords = ["rate-limiting", "web-scraping", "testing", "http", "requests"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Networking :: Monitoring",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-mock>=3.0",
+    "responses>=0.18.0",
+    "black",
+    "flake8",
+    "mypy",
+    "types-requests",
+]
+browser = [
+    "selenium>=4.0.0",
+]
+all = [
+    "pytest>=6.0",
+    "pytest-mock>=3.0",
+    "responses>=0.18.0",
+    "black",
+    "flake8",
+    "mypy",
+    "types-requests",
+    "selenium>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Repository = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Issues = "https://dev.azure.com/buildertrend/BuildertrendProjects/_workitems"
+
+[project.scripts]
+rate-limit-checker = "rate_limit_checker.core:main"
+check-rate-limits = "rate_limit_checker.core:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rate_limit_checker*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Add current directory to Python path
+pythonpath = ["."]
+
+# Test discovery patterns
+addopts = [
+    "-v",                    # Verbose output
+    "--tb=short",           # Short traceback format
+    "--strict-markers",     # Strict marker usage
+    "--disable-warnings",   # Disable pytest warnings
+    "--durations=10",       # Show 10 slowest tests
+]
+
+# Custom markers for test categorization
+markers = [
+    "basic: Basic functionality tests",
+    "core: Core module tests", 
+    "cli: Command-line interface tests",
+    "integration: Integration tests",
+    "slow: Slow-running tests",
+    "network: Tests requiring network access"
+]
+
+# Filter warnings
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# Test timeout (in seconds)
+timeout = 300

@@ -1,0 +1,109 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xlsx-to-csv"
+version = "1.0.0"
+description = "Convert Excel (.xlsx) files to CSV with robust quoting and optional cleaning"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "Proprietary"}
+authors = [
+    {name = "Buildertrend", email = "development@buildertrend.com"}
+]
+keywords = ["excel", "csv", "converter", "xlsx", "pandas"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Spreadsheet",
+    "Topic :: Text Processing :: Markup",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pandas>=1.3.0",
+    "openpyxl>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "black",
+    "flake8",
+    "mypy",
+    "psutil>=5.0.0",
+    "numpy>=1.20.0",
+]
+
+[project.urls]
+Homepage = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Repository = "https://dev.azure.com/buildertrend/BuildertrendProjects/_git/GlobalProductCatalogService"
+Issues = "https://dev.azure.com/buildertrend/BuildertrendProjects/_workitems"
+
+[project.scripts]
+xlsx-to-csv = "xlsx_to_csv.core:main"
+xlsx2csv = "xlsx_to_csv.core:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xlsx_to_csv*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+# pytest configuration for xlsx-to-csv tests
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Add current directory to Python path
+pythonpath = ["."]
+
+# Test discovery patterns
+addopts = [
+    "-v",                    # Verbose output
+    "--tb=short",           # Short traceback format
+    "--strict-markers",     # Strict marker usage
+    "--disable-warnings",   # Disable pytest warnings
+    "--durations=10",       # Show 10 slowest tests
+]
+
+# Custom markers for test categorization
+markers = [
+    "basic: Basic functionality tests",
+    "core: Core module tests", 
+    "cli: Command-line interface tests",
+    "performance: Performance and stress tests",
+    "integration: Integration tests",
+    "slow: Slow-running tests",
+    "requires_files: Tests that create/require test files"
+]
+
+# Filter warnings
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# Test timeout (in seconds)
+timeout = 300

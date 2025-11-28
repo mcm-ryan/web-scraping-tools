@@ -1,0 +1,39 @@
+[tool.pytest.ini_options]
+# pytest configuration for xlsx-to-csv tests
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Add current directory to Python path
+pythonpath = ["."]
+
+# Test discovery patterns
+addopts = [
+    "-v",                    # Verbose output
+    "--tb=short",           # Short traceback format
+    "--strict-markers",     # Strict marker usage
+    "--disable-warnings",   # Disable pytest warnings
+    "--durations=10",       # Show 10 slowest tests
+]
+
+# Custom markers for test categorization
+markers = [
+    "basic: Basic functionality tests",
+    "core: Core module tests", 
+    "cli: Command-line interface tests",
+    "performance: Performance and stress tests",
+    "integration: Integration tests",
+    "slow: Slow-running tests",
+    "requires_files: Tests that create/require test files"
+]
+
+# Filter warnings
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# Test timeout (in seconds)
+timeout = 300
